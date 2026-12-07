@@ -45,14 +45,47 @@
             color: #2c3e50;
         }
         .authors {
-            font-size: 1.1rem;
+            max-width: 1100px;
+            margin: 0 auto 10px;
+            font-size: 1.04rem;
+            line-height: 1.65;
             color: #5a6874;
-            margin-bottom: 20px;
+            text-wrap: balance;
         }
-        .underReview {
-            font-size: 1.1rem;
+        .author {
+            display: inline-block;
+            margin: 0 0.18em;
+            white-space: nowrap;
+        }
+        .affiliations {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2px 18px;
+            max-width: 1040px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            line-height: 1.55;
             color: #5a6874;
-            margin-bottom: 20px;
+        }
+        .affiliation {
+            max-width: 100%;
+        }
+        .authors sup, .affiliations sup {
+            font-size: 0.72em;
+        }
+        .publication-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px 18px;
+            margin-top: 12px;
+            font-size: 1rem;
+            color: #5a6874;
+        }
+        .author-note {
+            font-size: 0.8rem;
         }
         .abstract {
             background: var(--light-gray);
@@ -102,6 +135,11 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.08);
             margin: 20px 0;
             background: #fafafa;
+        }
+        .framework-pdf {
+            display: block;
+            height: clamp(280px, 44vw, 540px);
+            border: 0;
         }
         .caption {
             text-align: center;
@@ -221,9 +259,29 @@
 
 <header>
     <h1>GSpark: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding 3D/4DGS Interaction</h1>
-    <div class="authors">Jianxin Shi<sup>1</sup>, Sijie Zhou<sup>1</sup>, Tianshun Cai<sup>1</sup>, Yili Jin<sup>2</sup>, Yifei Zhu<sup>3</sup>, Fangxin Wang<sup>4</sup>, Lingjun Pu<sup>1</sup>, Jiangchuan Liu<sup>5</sup> </div>
-    <div class="underReview"><sup>1</sup>Nankai University, <sup>2</sup>McGill University, <sup>3</sup>Shanghai Jiao Tong University <br> <sup>4</sup>The Chinese University of Hong Kong, Shenzhen, <sup>5</sup>Simon Fraser University </div>
-    <div class="underReview">AAAI 2027 · To appear </div>
+    <div class="authors">
+        <span class="author">Jianxin Shi<sup>1</sup>,</span>
+        <span class="author">Sijie Zhou<sup>1</sup>,</span>
+        <span class="author">Tianshun Cai<sup>1</sup>,</span>
+        <span class="author">Xiaoyi Fan<sup>2,*</sup>,</span>
+        <span class="author">Long Chen<sup>2</sup>,</span>
+        <span class="author">Yili Jin<sup>3</sup>,</span>
+        <span class="author">Yifei Zhu<sup>4</sup>,</span>
+        <span class="author">Fangxin Wang<sup>5</sup>,</span>
+        <span class="author">Lingjun Pu<sup>1</sup>,</span>
+        <span class="author">Jiangchuan Liu<sup>3</sup></span>
+    </div>
+    <div class="affiliations" aria-label="Author affiliations">
+        <span class="affiliation"><sup>1</sup> DISSec, College of Cryptology and Cyber Science, Nankai University</span>
+        <span class="affiliation"><sup>2</sup> JX Intelligence Technology Co., Ltd.</span>
+        <span class="affiliation"><sup>3</sup> Simon Fraser University</span>
+        <span class="affiliation"><sup>4</sup> Shanghai Jiao Tong University</span>
+        <span class="affiliation"><sup>5</sup> The Chinese University of Hong Kong, Shenzhen</span>
+    </div>
+    <div class="publication-meta">
+        <span class="venue">AAAI 2027 · To appear</span>
+        <span class="author-note"><sup>*</sup> Corresponding author</span>
+    </div>
 </header>
 
 <section>
@@ -363,11 +421,10 @@ ROOT/
     <pre>
 @inproceedings{shi2027gspark,
   title     = {{GSpark}: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding {3D/4DGS} Interaction},
-  author    = {Shi, Jianxin and Zhou, Sijie and Cai, Tianshun and Jin, Yili and Zhu, Yifei and Wang, Fangxin and Pu, Lingjun and Liu, Jiangchuan},
+  author    = {Shi, Jianxin and Zhou, Sijie and Cai, Tianshun and Fan, Xiaoyi and Chen, Long and Jin, Yili and Zhu, Yifei and Wang, Fangxin and Pu, Lingjun and Liu, Jiangchuan},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }</pre>
-     
 </section>
 
 
@@ -387,12 +444,16 @@ ROOT/
     
 <section id="benchmark">
     <h2>Behavior Modeling Benchmark</h2>
-    <p class="justify-text">Beyond the dataset, we introduce a <strong>causality-aware user behavior prediction framework</strong> for horizontal position (X, Z) and yaw rotation. The framework combines recent pose and gaze observations, current motion state, longer motion history, scene context, and past-only user characteristics. All inputs are available at prediction time.</p>
-    <ul>
-        <li><strong>Horizontal position:</strong> a stable-anchor route preserves motion continuity, while an endpoint route captures recent turns, stops, and scene-compatible destinations. Their contributions vary with the prediction horizon.</li>
-        <li><strong>Yaw rotation:</strong> motion, map, and user-style experts are combined with pose and full-context neural routes using wrap-safe angular fusion.</li>
-        <li><strong>Causal error correction:</strong> errors from completed past forecasts adapt predictions to persistent user differences, without using future observations.</li>
-    </ul>
+
+    <object class="main-fig framework-pdf"
+            data="assets/framework.pdf#page=1&amp;view=FitH&amp;toolbar=0&amp;navpanes=0"
+            type="application/pdf"
+            aria-label="Overview of the causality-aware user behavior prediction framework">
+        <p><a href="assets/framework.pdf" target="_blank" rel="noopener noreferrer">Open the framework diagram (PDF)</a>.</p>
+    </object>
+    <p class="caption">Overview of the causality-aware user behavior prediction framework.
+        <a href="assets/framework.pdf" target="_blank" rel="noopener noreferrer">View full-size PDF</a>.
+    </p>
 
     <h3>Evaluation Protocol</h3>
     <p class="justify-text">Each prediction uses a <strong>10-second observation window</strong>, retaining recorded timestamps and each scene’s native sampling rate, to forecast the next <strong>3 seconds (30 steps at 10 Hz)</strong>. The 85 participants are split into <strong>55 training users, 13 development users, and 17 held-out evaluation users</strong>, with no user overlap between splits. All methods are trained separately for each scene and evaluated on the same <strong>21,162 held-out windows</strong>, with identical user identities, window starts, decision times, and target sequences. Route-mixture and correction parameters are selected on development users and fixed before held-out evaluation.</p>
