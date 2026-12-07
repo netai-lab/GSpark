@@ -136,12 +136,14 @@
             margin: 20px 0;
             background: #fafafa;
         }
-        .framework-pdf {
+        .framework-image {
             display: block;
             width: 100%;
             height: auto;
-            aspect-ratio: 1194 / 480;
             border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
         }
         .caption {
             text-align: center;
@@ -447,12 +449,10 @@ ROOT/
 <section id="benchmark">
     <h2>Behavior Modeling Benchmark</h2>
 
-    <object class="main-fig framework-pdf"
-            data="assets/framework.pdf#page=1&amp;view=FitH&amp;toolbar=0&amp;navpanes=0"
-            type="application/pdf"
-            aria-label="Overview of the causality-aware user behavior prediction framework">
-        <p><a href="assets/framework.pdf" target="_blank" rel="noopener noreferrer">Open the framework diagram (PDF)</a>.</p>
-    </object>
+    <img class="main-fig framework-image"
+         src="assets/framework.svg"
+         alt="Overview of the causality-aware user behavior prediction framework"
+         width="1194" height="480" loading="lazy" decoding="async">
     <p class="caption">Overview of the causality-aware user behavior prediction framework.
         <a href="assets/framework.pdf" target="_blank" rel="noopener noreferrer">View full-size PDF</a>.
     </p>
