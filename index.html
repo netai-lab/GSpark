@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSpark</title>
+    <title>GSpark: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding 3D/4DGS Interaction</title>
+    <meta name="description" content="GSpark records 6DoF poses and gaze from 85 participants across 12 static and dynamic Gaussian Splatting scenes, and introduces a causality-aware behavior prediction benchmark.">
     <style>
         :root {
             --primary-blue: #1a2c3e;
@@ -219,21 +220,21 @@
 <body>
 
 <header>
-    <h1>Guided by Your Behavior: A Large-Scale Multimodal User-Behavior Dataset for Understanding 3D/4DGS Interaction</h1>
+    <h1>GSpark: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding 3D/4DGS Interaction</h1>
     <div class="authors">Jianxin Shi<sup>1</sup>, Sijie Zhou<sup>1</sup>, Tianshun Cai<sup>1</sup>, Yili Jin<sup>2</sup>, Yifei Zhu<sup>3</sup>, Fangxin Wang<sup>4</sup>, Lingjun Pu<sup>1</sup>, Jiangchuan Liu<sup>5</sup> </div>
     <div class="underReview"><sup>1</sup>Nankai University, <sup>2</sup>McGill University, <sup>3</sup>Shanghai Jiao Tong University <br> <sup>4</sup>The Chinese University of Hong Kong, Shenzhen, <sup>5</sup>Simon Fraser University </div>
-    <div class="underReview">Under Review for ACM Multimedia 2026 Dataset Track </div>
+    <div class="underReview">AAAI 2027 · To appear </div>
 </header>
 
 <section>
     <img src="assets/Teaser.png" alt="GSpark overview: downstream applications guided by multimodal user behavior" class="main-fig">
-    <p class="caption">Figure 1:  Illustration of downstream applications and services guided by multimodal cross-category user behavior analysis.
+    <p class="caption">Illustration of downstream applications and services guided by multimodal cross-category user behavior analysis.</p>
 </section>
 
 <section>
     <h2>Abstract</h2>
     <p class="abstract">
-        We present <strong>GSpark</strong>, a large-scale multimodal user-behavior dataset for 3D/4DGS viewing, covering diverse content across <strong>multiple categories<\strong> and capturing <strong>6DoF poses</strong> and <strong>gaze data</strong> from <strong>85 participants</strong> viewing <strong>12 GS scenes</strong> using a commercial head-mounted display. We further detail the implementation of the data acquisition system and describe the test materials and viewing conditions employed during data collection. A comprehensive cross-category analysis is conducted to understand underlying behavioral mechanisms and uncover multiple key insights. Furthermore, we extensively evaluate viewport prediction as a representative application, revealing significant performance variations under diverse requirements.
+        Enabled by photorealistic rendering and efficient representation, 3D/4D Gaussian Splatting (GS) is reshaping volumetric content services and extended reality applications. Yet, user behavior in 3D/4DGS scenes remains insufficiently understood, limiting behavior-aware optimizations for content delivery, rendering, storage, and computation. We present <strong>GSpark</strong>, a large-scale multimodal user behavior dataset and modeling benchmark for 3D/4DGS interaction. GSpark records <strong>6DoF poses and gaze signals</strong> from <strong>85 participants</strong> exploring <strong>12 static and dynamic GS scenes</strong> across multiple content categories. Cross-category analyses reveal substantial variations in user behavior across individuals, scenes, and motion dimensions, as well as consistent dependencies between movement, orientation, and gaze. Motivated by these findings, we formulate a <strong>causality-aware behavior modeling/prediction benchmark</strong> that targets nonlinear trajectories shaped by motion inertia and scene-induced changes. Extensive experiments and ablation studies across diverse scenes demonstrate its effectiveness and improvements over SOTA baselines.
     </p>
 </section>
 
@@ -256,11 +257,12 @@
                 <tr><th>Garden-scale</th><th>Large-scale</th><th>Human Avatar</th><th>Full-scene</th><th>6DoF</th><th>Gaze</th></tr>
             </thead>
             <tbody>
-                <tr><td>L3GS [23] </td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td>-</td><td>6</td><td>48</td></tr>
-                <tr><td>SRBF [32] </td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>3</td><td>24</td></tr>
-                <tr><td>LTS [22] </td><td>-</td><td >-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>-</td><td>-</td><td>4</td><td>8</td></tr>
-                <tr><td>EyeNavGS [3] </td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td>46</td><td>552</td></tr>
-                <tr><td>ViewGauss [33] </td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>35</td><td>140</td></tr>
+                <tr><td>L3GS (Tsai et al., 2025)</td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td>-</td><td>6</td><td>48</td></tr>
+                <tr><td>SRBF (Zhang et al., 2025)</td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>3</td><td>24</td></tr>
+                <tr><td>GSStream (Tang et al., 2026)</td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>32</td><td>480</td></tr>
+                <tr><td>LTS (Sun et al., 2025)</td><td>-</td><td >-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>-</td><td>-</td><td>4</td><td>8</td></tr>
+                <tr><td>EyeNavGS (Ding et al., 2025)</td><td class="check">✓</td><td>-</td><td>-</td><td>-</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td>46</td><td>552</td></tr>
+                <tr><td>ViewGauss (Zhao et al., 2025)</td><td>-</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>-</td><td class="check">✓</td><td>35</td><td>140</td></tr>
                 <tr class="highlight-row"><td><strong>GSpark (Ours)</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td><strong>85</strong></td><td><strong>1020</strong></td></tr>
             </tbody>
         </table>
@@ -269,7 +271,7 @@
 
 <section>
     <h2>GS Content Stimuli</h2>
-    <p class="justify-text">In alignment with recent advances, four categories of GS content stimulus are selected for user behavior collection and analysis, covering the major research domains of GS representation. "10 × 5” in “ViewTime” denotes a 10 s video repeated five times.</p>
+    <p class="justify-text">Four representative categories of GS content are selected for user behavior collection and analysis, with three scenes in each category. Static scenes are viewed for 120 seconds, while dynamic sequences are repeated to provide at least 30 seconds of viewing. “10 × 5” in “ViewTime” denotes a 10 s video repeated five times.</p>
     
     <div class="scroll-table">
         <table>
@@ -277,18 +279,18 @@
                 <tr><th>Category</th><th>Content Name</th><th>Label</th><th>Area / Scale</th><th>ViewTime</th></tr>
             </thead>
             <tbody>
-                <tr><td rowspan="3">Garden-scale 3DGS Scene</td><td>Garden [1] </td><td>Outdoor</td><td>400 m²</td><td>120 s</td></tr>
-                <tr><td>Truck [15]</td><td>Outdoor</td><td>80 m²</td><td>120 s</td></tr>
-                <tr><td>DrJohnson [8] </td><td>Indoor</td><td>60 m²</td><td>120 s</td></tr>
-                <tr><td rowspan="3">Large-scale 3DGS Scene</td><td>Gallery [18]</td><td>Indoor</td><td>2,500 m²</td><td>120 s</td></tr>
-                <tr><td>Campus [13]</td><td>Outdoor</td><td>55,000 m²</td><td>120 s</td></tr>
-                <tr><td>CUHK<sub>Lower [27]</sub> </td><td>Aerial</td><td>1.020 km²</td><td>120 s</td></tr>
-                <tr><td rowspan="3">Dynamic 4DGS Human Avatar</td><td>DNA08_01 [28]</td><td>Dancer</td><td>—</td><td>5 × 6 s</td></tr>
-                <tr><td>DNA13_09 [28]</td><td>Photog</td><td>—</td><td>5 × 6 s</td></tr>
-                <tr><td>Sport_2 [25]</td><td>Player</td><td>—</td><td>6 × 6 s</td></tr>
-                <tr><td rowspan="3">Dynamic Full-scene 4DGS</td><td>Dance_3 [28]</td><td>Perform</td><td>10 m²</td><td>10 × 5 s</td></tr>
-                <tr><td>Actor1_4 [17]</td><td>Interact</td><td>10 m²</td><td>6 × 6 s</td></tr>
-                <tr><td>Actor2_3 [17]</td><td>Interact</td><td>10 m²</td><td>6 × 6 s</td></tr>
+                <tr><td rowspan="3">Garden-scale 3DGS Scene</td><td>Garden (Barron et al., 2022)</td><td>Outdoor</td><td>400 m²</td><td>120 s</td></tr>
+                <tr><td>Truck (Knapitsch et al., 2017)</td><td>Outdoor</td><td>80 m²</td><td>120 s</td></tr>
+                <tr><td>DrJohnson (Hedman et al., 2018)</td><td>Indoor</td><td>60 m²</td><td>120 s</td></tr>
+                <tr><td rowspan="3">Large-scale 3DGS Scene</td><td>Gallery (Liu et al., 2025)</td><td>Indoor</td><td>2,500 m²</td><td>120 s</td></tr>
+                <tr><td>Campus (Kerbl et al., 2024)</td><td>Outdoor</td><td>55,000 m²</td><td>120 s</td></tr>
+                <tr><td>CUHK<sub>Lower</sub> (Xiong et al., 2024)</td><td>Aerial</td><td>1.020 km²</td><td>120 s</td></tr>
+                <tr><td rowspan="3">Dynamic 4DGS Human Avatar</td><td>DNA08_01 (Xu et al., 2024)</td><td>Dancer</td><td>—</td><td>5 × 6 s</td></tr>
+                <tr><td>DNA13_09 (Xu et al., 2024)</td><td>Photog</td><td>—</td><td>5 × 6 s</td></tr>
+                <tr><td>Sport_2 (Wu et al., 2020)</td><td>Player</td><td>—</td><td>6 × 6 s</td></tr>
+                <tr><td rowspan="3">Dynamic Full-scene 4DGS</td><td>Dance_3 (Xu et al., 2024)</td><td>Perform</td><td>10 m²</td><td>10 × 5 s</td></tr>
+                <tr><td>Actor1_4 (Lin et al., 2022)</td><td>Interact</td><td>10 m²</td><td>6 × 6 s</td></tr>
+                <tr><td>Actor2_3 (Lin et al., 2022)</td><td>Interact</td><td>10 m²</td><td>6 × 6 s</td></tr>
             </tbody>
         </table>
     </div>
@@ -296,21 +298,21 @@
 
 <section>
     <h2> Equipment & Acquisition System </h2>
-    <p class="justify-text">Our data acquisition prototype uses an <strong>HTC VIVE Focus 3 Vision HMD</strong> with dual eye-tracking cameras. The system integrates with Unity via OpenXR, communicating with a Python-based proxy renderer that supports heterogeneous GS representations (3DGS & 4DGS) via UDP. As the maximum refresh rate supported by the hardware varies with scene scale, we record user 6DoF poses and gaze signals at a sampling rate of approximately 25–45 Hz using an automated logger. Note that 4DGS playback preserves the original video frame rate (FPS), while user behavior is sampled at a higher rate. All GS models are rendered at the original 1:1 scale to preserve geometric fidelity.</p>
+    <p class="justify-text">Our data acquisition prototype uses an <strong>HTC VIVE Focus 3 Vision HMD</strong> with dual eye-tracking cameras. The system integrates with Unity via OpenXR, communicating with a Python-based proxy renderer that supports heterogeneous GS representations (3DGS & 4DGS) via UDP. Because rendering workloads vary with scene scale and complexity, we record user 6DoF poses and gaze signals at a sampling rate of approximately 25–45 Hz using an automated logger. Note that 4DGS playback preserves the original video frame rate (FPS), while user behavior is sampled at a higher rate. All GS models are rendered at the original 1:1 scale to preserve geometric fidelity.</p>
     <ul>
         <li><strong>Hardware</strong>: NVIDIA RTX 3090 GPU + Intel i9-10900K, tetherless HMD with swivel chair for free rotation & handheld controller for translation.</li>
-        <li><strong>Software</strong>: Unity engine, custom proxy renderers, 3DGS [10] &  4K4D [25] models.</li>
+        <li><strong>Software</strong>: Unity engine, custom proxy renderers, 3DGS (Kerbl et al., 2023) &amp; 4K4D (Xu et al., 2024) models.</li>
         <li><strong>Recorded signals</strong>: Timestamp (ms), Position in scene, Head rotation, Gaze quaternion.</li>
     </ul>
 </section>
 
 <section>
     <h2> Participants & Procedure</h2>
-    <p class="justify-text">We recruited <strong>85 participants</strong> (50 female, 35 male) with normal/corrected vision.  Each participant viewed all 12 GS stimuli in randomized category order. The experiment comprised: (1) Preparation & IPD calibration, (2) Interactive viewing with free 6DoF exploration, (3) Post-questionnaire (demographics and immersion). Behavioral data was automatically logged without interruption. As the survey in Table, most participants were first-time users or had limited XR experience, yet they reported relatively high mean opinion score (MOS) values for immersion.</p>
+    <p class="justify-text">We recruited <strong>85 participants</strong> (50 female, 35 male) with normal/corrected vision.  Each participant viewed all 12 GS stimuli in randomized category order. The experiment comprised: (1) Preparation &amp; IPD calibration, (2) Interactive viewing with controller-based translation and head/swivel-chair rotation, (3) Post-questionnaire (demographics and immersion). Behavioral data was automatically logged without interruption. All participants provided informed consent. As summarized below, most participants were first-time users or had limited XR experience, yet they reported relatively high mean opinion score (MOS) values for immersion.</p>
     <div class="scroll-table">
         <table style="width: 70%; margin: 16px auto;">
             <tr><th>Demographic</th><th>Statistics</th></tr>
-            <tr><td>Gender</td><td>40 F / 35 M</td></tr>
+            <tr><td>Gender</td><td>50 F / 35 M (85 participants)</td></tr>
             <tr><td>Age range</td><td>19 – 56 years</td></tr>
             <tr><td>Limited XR Experience </td><td>94% (80 Participants)</td></tr>
             <tr><td>Immersion Score (MOS)</td><td>74% Participants &ge; 4 (Good)</td></tr>
@@ -343,10 +345,10 @@ ROOT/
         <p style="font-size: 1.05rem;">GSpark is freely available for academic research. The dataset includes all raw CSV traces, scene metadata, and documentation. </p>
         
         <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 20px 0;">
-            <a href="https://drive.google.com/drive/folders/1FGo5nPsMt1fQeyEb7ekH645QhiStqcyy?usp=drive_link" target="_blank" class="btn-download" style="margin: 0; background: var(--accent-red); width: 420px; max-width: 100%; white-space: nowrap; text-align: center; box-sizing: border-box;">
+            <a href="https://drive.google.com/drive/folders/1FGo5nPsMt1fQeyEb7ekH645QhiStqcyy?usp=drive_link" target="_blank" class="btn-download" style="margin: 0; background: var(--accent-red); width: 420px; max-width: 100%; white-space: normal; text-align: center; box-sizing: border-box;">
                 ⬇️ Download from Google Drive
             </a>
-            <a href="https://pan.baidu.com/s/1Ky4kH7DOZvblwD50Pm0HbA?pwd=2iyd" target="_blank" class="btn-download" style="margin: 0; background: var(--primary-blue); width: 420px; max-width: 100%; white-space: nowrap; text-align: center; box-sizing: border-box;">
+            <a href="https://pan.baidu.com/s/1Ky4kH7DOZvblwD50Pm0HbA?pwd=2iyd" target="_blank" class="btn-download" style="margin: 0; background: var(--primary-blue); width: 420px; max-width: 100%; white-space: normal; text-align: center; box-sizing: border-box;">
                 ⬇️ Download from Baidu Netdisk (Pwd: 2iyd)
             </a>
         </div>
@@ -359,11 +361,12 @@ ROOT/
     <h2>Citation</h2>
     <p>If you use GSpark in your research, please cite the following paper:</p>
     <pre>
-@inproceedings{gspark2026,
-  title={Guided by Your Behavior: A Large-Scale Multimodal User-Behavior Dataset for Understanding 3D/4DGS Interaction},
-  author={Jianxin Shi, Sijie Zhou, Tianshun Cai, Yili Jin, Yifei Zhu, Fangxin Wang, Lingjun Pu, Jiangchuan Liu},
-  booktitle={Under review},
-  year={2026}
+@inproceedings{shi2027gspark,
+  title     = {{GSpark}: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding {3D/4DGS} Interaction},
+  author    = {Shi, Jianxin and Zhou, Sijie and Cai, Tianshun and Jin, Yili and Zhu, Yifei and Wang, Fangxin and Pu, Lingjun and Liu, Jiangchuan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  note      = {To appear}
 }</pre>
       <p>Contact: <a href="mailto:jxshi&#64;nankai&#46;edu&#46;cn">jxshi{at}nankai{dot}edu{dot}cn</a>
 </p>
@@ -372,24 +375,70 @@ ROOT/
 
 <section>
     <h2>Visualization & Analysis</h2>
-    <p class="justify-text">To investigate the aforementioned fundamental issues, we conduct a multi-perspective analysis of the collected multimodal user behavior data, with visualizations as follows: </p>
-    <img src="assets/Trajectory_gaze_analysis.png" alt="GSpark overview: downstream applications guided by multimodal user behavior" class="main-fig">
-    <p class="caption">Figure 2:  Trajectory and gaze signal analysis of multiple user behavior data. The viewing samples are rendered images generated by the 3D/4DGS models. Heatmaps represent the cumulative distribution of gaze positions. Head trajectories of five users (shown as lines in different colors) and viewing directions (indicated by red arrows) are illustrated in the 3D plots.</p>
+    <p class="justify-text">We conduct within- and cross-category analyses of the collected multimodal user behavior data to study scene-dependent trajectories, movement–orientation coupling, and gaze distributions: </p>
+    <img src="assets/Trajectory_gaze_analysis.png" alt="User trajectories, head orientations, and gaze heatmaps across the 12 GS scenes" class="main-fig">
+    <p class="caption">Trajectory and gaze signal analysis of multiple user behavior data. The viewing samples are rendered images generated by the 3D/4DGS models. Heatmaps represent the cumulative distribution of gaze positions. Head trajectories of five users (shown as lines in different colors) and viewing directions (indicated by red arrows) are illustrated in the 3D plots.</p>
     <img src="assets/Max_trans_rot.png" alt="Percentage of participants reaching the maximum translation and rotation ranges within 3-second intervals" class="main-fig">
-    <p class="caption">Figure 3:  Percentage of participants reaching the maximum translation and rotation ranges within 3-second intervals.</p>
+    <p class="caption">Percentage of participants reaching the maximum translation and rotation ranges within 3-second intervals.</p>
+    <ul>
+        <li><strong>Scene structure and user preferences:</strong> trajectories reflect both scene constraints and persistent individual exploration preferences.</li>
+        <li><strong>Movement–orientation coupling:</strong> horizontal position (X, Z) and yaw dominate user motion, while their coupling varies between static and dynamic content.</li>
+        <li><strong>Gaze distributions:</strong> gaze is center-biased but varies substantially across scenes; only 43.1–64.7% of gaze samples fall within the central 10° × 10° region.</li>
+    </ul>
 </section>
     
-<section>
-    <h2>Supplemental Materials</h2>
-    <p class="justify-text">To further understand interactions in 3D/4D Gaussian Splatting, we employ the widely adopted viewport prediction (VP) task as a pilot study, serving as a foundation for downstream user behavior-aware optimization. Considering the temporal dependencies in user behavior, we adopt several representative time-series-based models to predict future user behavior, including linear regression (LR), gated recurrent units (GRU), long short-term memory (LSTM), BiLSTM, and Transformer-based models.  For each scene, 80% of the traces are used for training, and the remaining 20% for evaluation. Both 6DoF pose and gaze signals are jointly used as inputs for predicting future user poses (viewport). Unless otherwise specified, VP performance is evaluated using metrics of translation error < 1 m, rotation error 10°, and predicted window =1 second. The results for each scene are shown as follows: </p>
-    <img src="assets/VP_1.png" alt="VP_1" class="main-fig">
-    <img src="assets/VP_2.png" alt="VP_2" class="main-fig">
-    <img src="assets/VP_3.png" alt="VP_3" class="main-fig">
+<section id="benchmark">
+    <h2>Behavior Modeling Benchmark</h2>
+    <p class="justify-text">Beyond the dataset, we introduce a <strong>causality-aware user behavior prediction framework</strong> for horizontal position (X, Z) and yaw rotation. The framework combines recent pose and gaze observations, current motion state, longer motion history, scene context, and past-only user characteristics. All inputs are available at prediction time.</p>
+    <ul>
+        <li><strong>Horizontal position:</strong> a stable-anchor route preserves motion continuity, while an endpoint route captures recent turns, stops, and scene-compatible destinations. Their contributions vary with the prediction horizon.</li>
+        <li><strong>Yaw rotation:</strong> motion, map, and user-style experts are combined with pose and full-context neural routes using wrap-safe angular fusion.</li>
+        <li><strong>Causal error correction:</strong> errors from completed past forecasts adapt predictions to persistent user differences, without using future observations.</li>
+    </ul>
+
+    <h3>Evaluation Protocol</h3>
+    <p class="justify-text">Each prediction uses a <strong>10-second observation window</strong>, retaining recorded timestamps and each scene’s native sampling rate, to forecast the next <strong>3 seconds (30 steps at 10 Hz)</strong>. The 85 participants are split into <strong>55 training users, 13 development users, and 17 held-out evaluation users</strong>, with no user overlap between splits. All methods are trained separately for each scene and evaluated on the same <strong>21,162 held-out windows</strong>, with identical user identities, window starts, decision times, and target sequences. Route-mixture and correction parameters are selected on development users and fixed before held-out evaluation.</p>
+
+    <h3>Horizontal Position Prediction</h3>
+    <p class="justify-text">Acc@1m is the percentage of predictions within 1 meter of the target at 1, 2, and 3 seconds. FDE is the Euclidean error at the final 3-second prediction point. The following overall results are aggregated over all held-out windows, as reported in Table 3 of the paper.</p>
+    <div class="scroll-table">
+        <table>
+            <thead>
+                <tr><th>Method</th><th>1-s Acc@1m (%) ↑</th><th>2-s Acc@1m (%) ↑</th><th>3-s Acc@1m (%) ↑</th><th>3-s FDE (m) ↓</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Linear regression</td><td>93.09</td><td>68.78</td><td>50.26</td><td>1.28</td></tr>
+                <tr><td>GRU</td><td>95.41</td><td>75.33</td><td>54.77</td><td>1.16</td></tr>
+                <tr><td>LSTM</td><td>94.99</td><td>74.92</td><td>57.28</td><td>1.14</td></tr>
+                <tr><td>BiLSTM</td><td>95.52</td><td>75.68</td><td>56.25</td><td>1.13</td></tr>
+                <tr><td>Transformer</td><td>94.95</td><td>74.66</td><td>57.29</td><td>1.14</td></tr>
+                <tr class="highlight-row"><td>GSpark (Ours)</td><td>95.88</td><td>77.57</td><td>60.51</td><td>1.04</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Yaw Rotation Prediction</h3>
+    <p class="justify-text">Acc@10° is the percentage of predictions within 10 degrees of the target at 1, 2, and 3 seconds. Angular FDE is the wrap-safe absolute angular error at the final 3-second prediction point. The following overall results are reported in Table 4 of the paper.</p>
+    <div class="scroll-table">
+        <table>
+            <thead>
+                <tr><th>Method</th><th>1-s Acc@10° (%) ↑</th><th>2-s Acc@10° (%) ↑</th><th>3-s Acc@10° (%) ↑</th><th>3-s Angular FDE (°) ↓</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Linear regression</td><td>52.55</td><td>42.60</td><td>37.29</td><td>26.05</td></tr>
+                <tr><td>GRU</td><td>64.27</td><td>51.23</td><td>44.47</td><td>22.97</td></tr>
+                <tr><td>LSTM</td><td>62.87</td><td>50.28</td><td>43.64</td><td>22.62</td></tr>
+                <tr><td>BiLSTM</td><td>63.48</td><td>49.72</td><td>42.63</td><td>23.16</td></tr>
+                <tr><td>Transformer</td><td>63.18</td><td>52.25</td><td>45.14</td><td>22.49</td></tr>
+                <tr class="highlight-row"><td>GSpark (Ours)</td><td>67.13</td><td>53.80</td><td>46.71</td><td>21.68</td></tr>
+            </tbody>
+        </table>
+    </div>
 </section>
 
 <footer>
-    <p>© 2026 GSpark Project Team — A Large-Scale Multimodal User-Behavior Dataset for Understanding 3D/4DGS Interaction.<br>
-    Hosted via GitHub Pages. For questions or collaboration, please refer to the submission contact.</p>
+    <p>© 2026 GSpark Project Team — A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding 3D/4DGS Interaction.<br>
+    Hosted via GitHub Pages. For questions or collaboration, please refer to the project contact.</p>
 </footer>
 
 </body>
