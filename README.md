@@ -56,7 +56,7 @@ If you use this dataset in your research, please cite the associated paper:
 ```bibtex
 @inproceedings{gspark2027,
   title     = {{GSpark}: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding {3D/4DGS} Interaction},
-  author    = {First Author and Second Author and Third Author},
+  author    = {Shi, Jianxin and Zhou, Sijie and Cai, Tianshun and Fan, Xiaoyi and Chen, Long and Jin, Yili and Zhu, Yifei and Wang, Fangxin and Pu, Lingjun and Liu, Jiangchuan},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027},
 }
