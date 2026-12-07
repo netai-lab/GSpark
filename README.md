@@ -54,10 +54,10 @@ Each CSV file (`"UID"_"Content Name".csv`) contains the following columns:
 If you use this dataset in your research, please cite the associated paper:
 
 ```bibtex
-@inproceedings{gspark2026multimodal,
-  title={Guided by Your Behavior: A Large-Scale Multimodal User-Behavior Dataset for Understanding 3D/4DGS Interaction},
-  author={Jianxin Shi, Sijie Zhou, Tianshun Cai, Yili Jin, Yifei Zhu, Fangxin Wang, Lingjun Pu, Jiangchuan Liu},
-  booktitle={Under review},
-  year={2026}
+@inproceedings{gspark2027,
+  title     = {{GSpark}: A Large-Scale Multimodal User Behavior Dataset and Causality-Aware Prediction for Understanding {3D/4DGS} Interaction},
+  author    = {First Author and Second Author and Third Author},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
 }
 ```
